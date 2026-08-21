@@ -1,0 +1,50 @@
+{
+  "name": "hotel-app-desktop",
+  "version": "1.0.0",
+  "description": "Application autonome de gestion hôtelière",
+  "main": "main.js",
+  "scripts": {
+    "build:frontend": "cd frontend && npm run build",
+    "electron:start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "npm run build:frontend && electron-builder",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"wait-on http://localhost:4000/api/health http://localhost:5173 && npm run electron:start\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.hotel.gestion",
+    "productName": "Gestion Hotel",
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gestion Hôtel"
+    },
+    "files": [
+      "main.js",
+      "frontend/dist/**/*",
+      "backend/**/*",
+      "!backend/node_modules/**/*",
+      "!backend/data/*.db"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!data/*.db"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "hotel-backend",
+  "version": "1.0.0",
+  "description": "API de gestion hôtelière - Node/Express/SQLite",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/db/init.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pdfkit": "^0.16.0"
+  }
+}
